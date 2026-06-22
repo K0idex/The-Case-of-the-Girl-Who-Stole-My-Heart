@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3b0f1d">
+    <title>The Case of the Girl Who Stole My Heart</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <section class="birthday-gate" id="birthdayGate" aria-labelledby="birthdayGateTitle">
+      <div class="birthday-gate-art" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="birthday-gate-copy">
+        <h1 id="birthdayGateTitle">Happy birthday, my beautiful girl.</h1>
+        <p>
+          I hope today gives you even a small part of the happiness you give me
+          every day. You deserve love, peace, flowers, laughter, and every
+          beautiful thing this world can offer. I&rsquo;m so grateful you were born,
+          and even more grateful that I get to love you.
+        </p>
+        <p>
+          Happy birthday, my love. &#x1F90D;
+        </p>
+        <p>
+          A little surprise has been prepared for you. It is almost ready, but I
+          want you to wait just a little longer.
+        </p>
+        <div class="birthday-countdown" id="birthdayCountdown" aria-live="polite">
+          <span><b id="birthdayDays">00</b>days</span>
+          <span><b id="birthdayHours">00</b>hrs</span>
+          <span><b id="birthdayMinutes">00</b>min</span>
+          <span><b id="birthdaySeconds">00</b>sec</span>
+        </div>
+        <button class="birthday-lock-button" id="birthdayUnlockButton" type="button" disabled>
+          <span id="birthdayLockIcon" aria-hidden="true">&#128274;</span>
+          <span id="birthdayUnlockText">Locked for now</span>
+        </button>
+        <p class="birthday-gate-small" id="birthdayGateStatus">
+          The wait is part of the surprise.
+        </p>
+      </div>
+    </section>
+
+    <section class="launch-screen" id="launchScreen">
+      <div class="launch-copy">
+        <p class="eyebrow">Confidential Case File Opened</p>
+        <h1>The Girl Who Stole My Heart</h1>
+        <dl class="case-meta">
+          <div>
+            <dt>Case Number</dt>
+            <dd data-case-number>0107-1010</dd>
+          </div>
+          <div>
+            <dt>Date of Birth</dt>
+            <dd data-birth-date>1 July</dd>
+          </div>
+          <div>
+            <dt>Date of Incident</dt>
+            <dd data-incident-date>10 July</dd>
+          </div>
+          <div>
+            <dt>Lead Investigator</dt>
+            <dd data-investigator-name>My Love</dd>
+          </div>
+          <div>
+            <dt>Suspect</dt>
+            <dd data-suspect-name>Joseph Khoury</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Deeply, hopelessly, and permanently in love</dd>
+          </div>
+        </dl>
+        <button class="primary-action" id="beginButton" type="button">
+          <span>Open Case File</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="top-controls" aria-label="Case controls">
+      <button class="icon-button" id="musicToggle" type="button" aria-label="Mute music" aria-pressed="false">
+        <span aria-hidden="true">&#9834;</span>
+      </button>
+      <div class="progress-pill" aria-live="polite">
+        <span id="progressLabel">0%</span>
+        <span class="progress-track"><span id="progressBar"></span></span>
+      </div>
+    </div>
+
+    <main class="site-shell" id="caseFile">
+      <section class="chapter opening-chapter" id="opening">
+        <p class="eyebrow">Welcome, Investigator.</p>
+        <h2>A case has been opened in your name.</h2>
+        <p>
+          The evidence is strange. The suspect is emotional. The timeline is full of
+          memories. The motive is love.
+        </p>
+        <p>
+          Some cases are solved with evidence. Some are solved with logic. But this
+          one was solved by the heart.
+        </p>
+        <div class="mission-strip">
+          <span>Mission</span>
+          <strong>Follow the clues, unlock the files, and discover what has been prepared for you.</strong>
+        </div>
+      </section>
+
+      <section class="chapter evidence-chapter" id="evidence">
+        <div class="section-heading">
+          <p class="eyebrow">Main Evidence Board</p>
+          <h2>Every clue leads back to you.</h2>
+        </div>
+        <div class="evidence-board" id="evidenceBoard" aria-live="polite"></div>
+      </section>
+
+      <section class="chapter lab-chapter" id="lab">
+        <div class="section-heading">
+          <p class="eyebrow">Forensic Lab of Love</p>
+          <h2>Analyze the impossible.</h2>
+        </div>
+
+        <article class="tool-panel fingerprint-panel">
+          <div>
+            <p class="tool-kicker">Fingerprint Scan</p>
+            <h3>Hold to confirm identity</h3>
+          </div>
+          <button class="fingerprint-button" id="fingerprintButton" type="button" aria-label="Hold fingerprint scanner">
+            <span class="fingerprint-lines" aria-hidden="true"></span>
+          </button>
+          <div class="scan-meter" aria-hidden="true"><span id="scanMeter"></span></div>
+          <p class="result-text" id="fingerprintResult">Awaiting contact.</p>
+        </article>
+
+        <article class="tool-panel dna-panel">
+          <div>
+            <p class="tool-kicker">DNA Match</p>
+            <h3>Complete the formula</h3>
+          </div>
+          <form id="dnaForm" class="inline-form">
+            <label for="initialInput">J +</label>
+            <input id="initialInput" name="initial" maxlength="1" autocomplete="off" inputmode="text" aria-label="Gaelle initial">
+            <span>= Home</span>
+            <button type="submit">Match</button>
+          </form>
+          <p class="result-text" id="dnaResult">Compatibility unknown.</p>
+        </article>
+
+        <article class="tool-panel decoder-panel">
+          <div>
+            <p class="tool-kicker">Message Decode</p>
+            <h3>Encrypted clue</h3>
+          </div>
+          <p class="cipher-text">Ymjwj nx f xzwuwnxj bfnynsl ktw dtz.</p>
+          <p class="decoder-hint">Hint: Maybe go back to your cryptography course?</p>
+          <form id="decodeForm" class="decode-form">
+            <label for="decodeInput">Decoded sentence</label>
+            <textarea id="decodeInput" name="decodedMessage" rows="3" autocomplete="off" spellcheck="false" aria-describedby="decodeResult"></textarea>
+            <button class="secondary-action" type="submit">Submit Decoded Message</button>
+          </form>
+          <p class="result-text" id="decodeResult">Cipher locked.</p>
+        </article>
+
+        <article class="tool-panel timeline-panel">
+          <div>
+            <p class="tool-kicker">Timeline Reconstruction</p>
+            <h3>Restore the order</h3>
+          </div>
+          <div class="timeline-picks" id="timelinePicks"></div>
+          <div class="timeline-slots" id="timelineSlots" aria-live="polite"></div>
+          <p class="result-text" id="timelineResult">The timeline is scattered.</p>
+        </article>
+
+        <article class="tool-panel bags-panel">
+          <div>
+            <p class="tool-kicker">Evidence Bag Puzzle</p>
+            <h3>Open each sealed bag</h3>
+          </div>
+          <div class="bag-grid" id="bagGrid"></div>
+          <p class="result-text" id="bagResult">Sentence incomplete.</p>
+        </article>
+
+        <article class="tool-panel latent-panel">
+          <div>
+            <p class="tool-kicker">Latent Love Letter</p>
+            <h3>Reveal the hidden confession</h3>
+          </div>
+          <p class="latent-brief">
+            Dust each forensic sample to reveal two letters from the hidden
+            word, then type the word that completes the recovered invitation.
+          </p>
+          <div class="latent-samples" id="latentSamples"></div>
+          <div class="redacted-letter">
+            <p>Recovered invitation</p>
+            <div class="latent-slots" id="latentSlots" aria-live="polite"></div>
+          </div>
+          <p class="result-text" id="latentResult">Letter unreadable.</p>
+        </article>
+      </section>
+
+      <section class="chapter interrogation-chapter" id="interrogation">
+        <div class="section-heading">
+          <p class="eyebrow">Interrogation Room</p>
+          <h2>Prove you know the suspect.</h2>
+        </div>
+        <form id="interrogationForm" class="question-list">
+          <label>
+            Where did we have our first date?
+            <input name="firstDate" autocomplete="off">
+          </label>
+          <label>
+            What is one thing I always call you?
+            <input name="nickname" autocomplete="off">
+          </label>
+          <label>
+            What date is our anniversary?
+            <input name="anniversary" autocomplete="off">
+          </label>
+          <label>
+            What flower do I know you love?
+            <input name="flower" autocomplete="off">
+          </label>
+          <label>
+            What is one thing I always tell you?
+            <input name="always" autocomplete="off">
+          </label>
+          <button class="primary-action" type="submit">Unlock Confession</button>
+        </form>
+        <p class="result-text" id="interrogationResult">Confession sealed.</p>
+      </section>
+
+      <section class="chapter confession-chapter locked-content" id="confession" data-lock="interrogation">
+        <p class="eyebrow">Suspect Confession</p>
+        <h2>The Confession</h2>
+        <p>
+          I confess. I am guilty. Guilty of loving you more than I know how to
+          explain. Guilty of thinking about you when I am supposed to be focused.
+          Guilty of smiling at my phone because of you.
+        </p>
+        <p>
+          Guilty of wanting to give you the world even when I only have my hands,
+          my heart, and my effort. Guilty of falling for your soul, your laugh,
+          your eyes, your mind, your softness, your madness, your kindness, your everything.
+        </p>
+        <p class="large-line">
+          If loving you is a crime, then I hope I never become innocent again.
+        </p>
+      </section>
+
+      <section class="chapter autopsy-chapter" id="autopsy">
+        <p class="eyebrow">Love Autopsy</p>
+        <h2>Autopsy Report: My Heart</h2>
+        <dl class="report-list">
+          <div>
+            <dt>Cause of condition</dt>
+            <dd>Her.</dd>
+          </div>
+          <div>
+            <dt>Symptoms</dt>
+            <dd>Missing her, smiling randomly, planning surprises, and loving too deeply.</dd>
+          </div>
+          <div>
+            <dt>Severity</dt>
+            <dd>Permanent.</dd>
+          </div>
+          <div>
+            <dt>Treatment</dt>
+            <dd>Her hugs, her voice, her presence, her love.</dd>
+          </div>
+          <div>
+            <dt>Prognosis</dt>
+            <dd>No cure wanted.</dd>
+          </div>
+        </dl>
+        <p class="large-line">Patient is expected to love her for a very, very long time.</p>
+      </section>
+
+      <section class="chapter museum-chapter" id="museum">
+        <div class="section-heading">
+          <p class="eyebrow">Memory Museum</p>
+          <h2>A gallery of reasons I love you.</h2>
+        </div>
+        <div class="memory-gallery" id="memoryGallery" aria-label="Memory photo gallery"></div>
+      </section>
+
+      <section class="chapter birthday-chapter" id="birthday">
+        <p class="eyebrow">Birthday Mission: July 4</p>
+        <h2>Mission File: Our Day Out</h2>
+        <p>
+          Investigator, you have successfully unlocked the July 4 mission. Your
+          only job is to come with me, be beautiful, be happy, and let me spoil you.
+        </p>
+        <div class="mission-phases">
+          <article>
+            <span>Phase 1</span>
+            <h3>Time</h3>
+            <p>Status: Unlocked</p>
+            <p>At 10 AM, we go.</p>
+          </article>
+          <article>
+            <span>Phase 2</span>
+            <h3>Location 1</h3>
+            <p>Status: Partially classified</p>
+            <p>Clue: Somewhere you wanted to go, and somewhere fun.</p>
+          </article>
+          <article>
+            <span>Phase 3</span>
+            <h3>Lunch</h3>
+            <p>Status: Classified</p>
+            <p>Clue: A food stop chosen because every good mission needs something delicious.</p>
+          </article>
+          <article>
+            <span>Phase 4</span>
+            <h3>Activity</h3>
+            <p>Status: Important</p>
+            <p>Clue: Something fun, because I want to hear you laugh that day.</p>
+          </article>
+          <article>
+            <span>Phase 5</span>
+            <h3>Sunset Dinner</h3>
+            <p>Status: Highly classified</p>
+            <p>Clue: We end the case with dinner, sunset, and you with me.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter letter-chapter" id="letter">
+        <p class="eyebrow">Birthday Letter</p>
+        <h2>For the Girl Born on July 1</h2>
+        <p>
+          On this day, the world received you. And maybe the world did not know what
+          it was getting, but I do. I know how rare you are. I know how beautiful
+          your heart is. I know how much light you carry, even on the days you do
+          not see it yourself.
+        </p>
+        <p>
+          Today is not just your birthday to me. It is the day my favorite person
+          came into this world. And I will always be grateful for that.
+        </p>
+        <p>
+          Because if this day never happened, I would have never known the sound of
+          your laugh, the softness of your voice, the way your smile can change my
+          whole mood without even trying. I would have never known what it feels
+          like to look at someone and feel both peace and butterflies at the same
+          time. I would have never known that a person could feel like home, like
+          comfort, like excitement, like everything I was missing without even
+          realizing it.
+        </p>
+        <p>
+          You came into this world on July 1, but somehow, you became one of the
+          most beautiful parts of mine. And I hope today reminds you of how deeply
+          loved you are, not just by me, but by life itself. Because someone like
+          you deserves softness. You deserve flowers, laughter, warm hugs,
+          beautiful surprises, and the kind of love that never makes you question
+          your worth.
+        </p>
+        <p>
+          I love the person you are. I love your heart, your mind, your kindness,
+          your shyness, your jokes, your little moods, your sleepy voice, your
+          beautiful eyes, and all the tiny details that make you you. I love the way
+          you care, the way you feel things deeply, the way you make ordinary
+          moments feel special just by being there.
+        </p>
+        <p>
+          And maybe you do not always see yourself the way I see you, so let me tell
+          you this: you are breathtaking in ways that go far beyond your beauty.
+          Yes, you are beautiful &mdash; painfully, unfairly, impossibly beautiful
+          &mdash; but your beauty is not only in your face. It is in the way you
+          love, the way you try, the way you stay soft even when life gets hard. It
+          is in the way your presence makes everything warmer.
+        </p>
+        <p>
+          I hope this new year of your life brings you everything your heart has
+          been quietly wishing for. I hope it brings you peace where you have been
+          tired, strength where you have been carrying too much, success in
+          everything you are working for, and happiness that feels gentle and real.
+          I hope you never forget how capable you are, how strong you are, and how
+          proud I am of you.
+        </p>
+        <p>
+          And I hope I get to be there through it all. Through your good days and
+          hard days, your victories and your doubts, your laughter and your quiet
+          moments. I want to keep celebrating you, not only today, but every day. I
+          want to love you in ways that make you feel safe, chosen, and adored. I
+          want to remind you, again and again, that you are not alone, that you are
+          deeply loved, and that my heart is yours.
+        </p>
+        <p>
+          So happy birthday, my beautiful girl.
+        </p>
+        <p>
+          Happy birthday to the one who makes my heart softer, my days brighter, and
+          my life better just by existing.
+        </p>
+        <p>
+          Happy birthday to the girl born on July 1 &mdash; the girl I thank God
+          for, the girl I am lucky to love, and the girl I hope I get to choose for
+          many birthdays, many years, and many lifetimes to come.
+        </p>
+      </section>
+
+      <section class="chapter anniversary-chapter" id="anniversary">
+        <p class="eyebrow">Sealed Anniversary File</p>
+        <h2 id="anniversaryTitle">Access opens on July 10</h2>
+        <div class="sealed-file anniversary-seal" id="sealedFile">
+          <div class="sealed-envelope" aria-hidden="true">
+            <span>1010</span>
+          </div>
+          <strong>Case File 1010 is sealed.</strong>
+          <p>
+            This file opens on the day the case became real. Until then, it stays
+            locked, waiting for the chapter that belongs only to us.
+          </p>
+          <p class="seal-note">Reason: one year of us deserves its own evidence archive.</p>
+          <div class="countdown" id="countdown" aria-live="polite">
+            <span><b id="daysLeft">00</b>days</span>
+            <span><b id="hoursLeft">00</b>hrs</span>
+            <span><b id="minutesLeft">00</b>min</span>
+            <span><b id="secondsLeft">00</b>sec</span>
+          </div>
+        </div>
+
+        <div class="anniversary-content anniversary-report" id="anniversaryContent" hidden>
+          <div class="anniversary-dossier">
+            <span>Case File 1010</span>
+            <strong>One Year of Us</strong>
+            <small>Official Romantic Case Archive</small>
+          </div>
+
+          <article class="anniversary-finding">
+            <span>Official Finding</span>
+            <p>
+              After one year of evidence, the conclusion is clear: I love you
+              more deeply than I did at the beginning.
+            </p>
+          </article>
+
+          <div class="anniversary-exhibits" aria-label="Anniversary exhibits">
+            <article>
+              <span>Exhibit A</span>
+              <strong>The Date</strong>
+              <p>10 July 2025, the day the case became ours.</p>
+            </article>
+            <article>
+              <span>Exhibit B</span>
+              <strong>The Pattern</strong>
+              <p>Missing you, choosing you, and finding peace beside you.</p>
+            </article>
+            <article>
+              <span>Exhibit C</span>
+              <strong>The Motive</strong>
+              <p>Love, softness, patience, and the wish to keep going.</p>
+            </article>
+          </div>
+
+          <h3>One Year Case Report</h3>
+          <p>
+            One year. 365 days of you becoming more and more important to me.
+            365 days of learning your heart, missing you, laughing with you,
+            and choosing you even when love asks for patience.
+          </p>
+          <p>
+            I do not love you only because things are beautiful. I love you
+            because even when life gets heavy, my heart still knows where it
+            wants to be. With you.
+          </p>
+          <p>
+            The evidence says I am guilty of loving you, guilty of wanting many
+            more years with you, and guilty of hoping this is only the first
+            volume of our story.
+          </p>
+
+          <button class="letter-open-button" id="anniversaryLetterButton" type="button">
+            Open Anniversary Letter
+          </button>
+
+          <div class="anniversary-verdict">
+            <span>Verdict</span>
+            <strong>Guilty of being my favorite person.</strong>
+            <p>Sentence: many more years with me, if your heart allows it.</p>
+          </div>
+
+          <label class="promise-box">
+            Write one promise for our second year.
+            <textarea id="promiseInput" rows="4"></textarea>
+          </label>
+          <p class="promise-note">
+            My promise: I promise to keep choosing you, even when love requires
+            patience, softness, and effort.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter final-chapter" id="final">
+        <p class="eyebrow">Final Case Report</p>
+        <h2>The real case was never who stole my heart.</h2>
+        <p>
+          After reviewing all evidence, memories, confessions, timelines, emotional
+          fingerprints, and heart records, the conclusion is clear.
+        </p>
+        <p class="large-line">
+          You are my favorite person, my safest place, my softest thought, my most
+          beautiful accident, my answered prayer, my home in human form.
+        </p>
+        <p>
+          The real case was how one girl became my whole world.
+        </p>
+        <button class="primary-action" id="finalButton" type="button">Open Final Surprise</button>
+      </section>
+    </main>
+
+    <nav class="case-navigation" id="caseNavigation" aria-label="Case file navigation" hidden>
+      <button class="nav-button" id="backButton" type="button">Back</button>
+      <div class="section-step" aria-live="polite">
+        <span id="sectionCounter">01 / 11</span>
+        <strong id="sectionName">Opening Scene</strong>
+      </div>
+      <button class="nav-button nav-button-primary" id="nextButton" type="button">Continue</button>
+    </nav>
+
+    <div class="modal-backdrop" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-card">
+        <button class="close-button" id="modalClose" type="button" aria-label="Close memory">&times;</button>
+        <p class="eyebrow" id="modalKicker">Evidence</p>
+        <h2 id="modalTitle">Memory</h2>
+        <div class="polaroid-note" id="modalPhoto">
+          <img id="modalImage" alt="">
+        </div>
+        <p id="modalBody"></p>
+        <p class="modal-detail" id="modalDetail"></p>
+      </div>
+    </div>
+
+    <div class="gallery-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalReason" hidden>
+      <div class="gallery-polaroid-shell">
+        <button class="close-button" id="galleryClose" type="button" aria-label="Close photo">&times;</button>
+        <figure class="gallery-polaroid">
+          <div class="gallery-polaroid-photo" id="galleryModalFrame">
+            <img id="galleryModalImage" alt="">
+            <span id="galleryModalFallback"></span>
+          </div>
+          <figcaption id="galleryModalReason"></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="anniversary-letter-backdrop" id="anniversaryLetterModal" role="dialog" aria-modal="true" aria-labelledby="anniversaryLetterTitle" hidden>
+      <article class="anniversary-letter-paper">
+        <button class="close-button" id="anniversaryLetterClose" type="button" aria-label="Close anniversary letter">&times;</button>
+        <p class="letter-date">10 July</p>
+        <h2 id="anniversaryLetterTitle">For Our First Year</h2>
+        <div class="handwritten-letter">
+          <p>One year with you feels like something I still cannot fully put into words. It feels like a thousand little moments gathered together and turned into a story I never want to stop reading. It feels like every laugh, every look, every message, every late-night thought, every soft memory, every hard day we survived, and every time we chose each other became part of something much bigger than just time passing.</p>
+          <p>When I think about this past year, I do not only think about the beautiful days. I think about all of it. The easy moments, the difficult ones, the times we laughed until everything felt light, and the times we had to be patient with each other when things felt heavy. And somehow, through every version of us, my heart kept arriving at the same place: you. Always you.</p>
+          <p>You became my favorite part of days I did not even know needed saving. You became the person I wanted to talk to when something good happened, and the person I wanted beside me when life felt too much. You became the smile I looked for, the voice I missed, the thought that softened me, and the love that made ordinary things feel unforgettable.</p>
+          <p>And maybe that is what makes this year so special to me. It was not perfect, but it was real. Real in the way we learned each other. Real in the way we made mistakes and still cared enough to fix them. Real in the way we grew, slowly and sometimes painfully, but always with love somewhere between us. Real in the way my heart never stopped choosing you, even when choosing love meant choosing patience, understanding, and forgiveness.</p>
+          <p>I love you in a way that feels deeper than excitement and stronger than comfort. I love you in the quiet spaces, in the small habits, in the tiny details that belong only to you. I love the way you laugh, the way you think, the way you care, the way you get shy, the way you look at me, the way you call me Habibi and make one word feel like home. I love the softness you bring into my life, and I love the fire in you too &mdash; the strength, the stubbornness, the heart that keeps trying even when things are not easy.</p>
+          <p>This year taught me that love is not only about holding hands when everything is beautiful. It is also about holding on when things are complicated. It is about learning how to protect each other's hearts. It is about choosing to understand before walking away, choosing to talk before letting silence win, choosing to grow together instead of giving up when life tests us. And with you, I want to keep learning. I want to keep becoming better. Not because I have to, but because loving you makes me want to be the best version of myself.</p>
+          <p>If I could go back to the beginning, to the first conversations, the first jokes, the first little moments that started all of this, I would not change anything. Not even the hard parts. Because every step led us here. Every moment became part of our story. Every smile, every tear, every misunderstanding, every apology, every hug, every kiss, every &ldquo;I love you&rdquo; brought us closer to this one year.</p>
+          <p>And now, standing here after 365 days of us, I do not feel like this is an ending or even just a milestone. It feels like a beginning that has finally learned its own name. It feels like the first chapter of something I want to keep writing with you for as long as life allows me.</p>
+          <p>I want more years with you. More birthdays, more anniversaries, more random dates, more stupid jokes, more deep conversations, more nights where we talk about everything and nothing. I want more memories that only we understand, more moments where I look at you and feel lucky all over again, more days where I get to love you in ways that make you feel safe, wanted, and chosen.</p>
+          <p>You are not just someone I spent a year with. You are the person who made this year matter. You are the one who turned time into memories, moments into meaning, and love into something I can actually feel living inside me. You became my comfort, my softness, my favorite thought, my beautiful weakness, and one of the greatest blessings I have ever received.</p>
+          <p>So happy one year anniversary, my love.</p>
+          <p>Thank you for being you. Thank you for staying. Thank you for loving me, for choosing me, for letting me love you, and for giving my heart a place to belong.</p>
+          <p>One year down, and somehow I still feel like I am only at the beginning of loving you.</p>
+          <p>And if this is only the first volume of our story, then I hope the next pages are filled with us &mdash; growing, healing, laughing, fighting for each other, choosing each other, and loving each other deeper than we ever thought possible.</p>
+        </div>
+        <p class="letter-signature">Always yours</p>
+      </article>
+    </div>
+
+    <div class="final-surprise" id="finalSurprise" hidden>
+      <div class="surprise-paper">
+        <button class="close-button" id="surpriseClose" type="button" aria-label="Close final surprise">&times;</button>
+        <section class="certificate-document" aria-label="Printable certificate">
+          <div class="certificate-frame">
+            <p class="certificate-archive">Official Romantic Case Archive</p>
+            <h2>Certificate of Case Completion</h2>
+            <p class="certificate-intro">This certifies that</p>
+            <p class="certificate-name" data-investigator-name>Gaelle Nasrallah</p>
+            <p class="certificate-body">
+              has successfully solved <strong>The Case of the Girl Who Stole My Heart</strong>,
+              followed every clue, unlocked every memory, and proved beyond all
+              evidence that she is loved beyond logic, time, and measure.
+            </p>
+            <p class="certificate-verdict">
+              Official finding: Gaelle is not only the lead investigator. She is
+              the answer, the motive, the reason, and the home Joseph's heart chose.
+            </p>
+            <div class="certificate-details" aria-label="Certificate details">
+              <div>
+                <span>Case Number</span>
+                <strong data-case-number>0107-1010</strong>
+              </div>
+              <div>
+                <span>Case Status</span>
+                <strong>Never Closed</strong>
+              </div>
+              <div>
+                <span>Reason</span>
+                <strong>Forever Choosing Her</strong>
+              </div>
+            </div>
+            <div class="certificate-footer">
+              <div class="signature-line">
+                <span>Lead Investigator</span>
+                <strong data-investigator-name>Gaelle Nasrallah</strong>
+              </div>
+              <div class="certificate-seal" aria-label="Seal">Loved<br>Beyond<br>Measure</div>
+              <div class="signature-line">
+                <span>Signed by the Suspect</span>
+                <strong>Joseph Khoury</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+        <button class="secondary-action" id="printCertificate" type="button">Print This Certificate</button>
+      </div>
+    </div>
+
+    <button class="secret-note secret-one" type="button" data-secret="You look beautiful today." aria-label="Hidden note 1"></button>
+    <button class="secret-note secret-two" type="button" data-secret="I would choose you again." aria-label="Hidden note 2"></button>
+    <button class="secret-note secret-three" type="button" data-secret="You are my favorite person." aria-label="Hidden note 3"></button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
